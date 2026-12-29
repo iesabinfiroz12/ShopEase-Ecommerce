@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Online Shopping</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .user-badge {
+            background: #dbeafe;
+            color: #172554;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 2px solid #93c5fd;
+        }
+
+        nav form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: #dbeafe;
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            color: #172554;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .products {
+            padding: 45px 7%;
+        }
+
+        .products h2 {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* Search, Category and Sorting */
+        .search-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input,
+        .search-form select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            background: white;
+        }
+
+        .search-form input {
+            width: 40%;
+            max-width: 300px;
+        }
+
+        .search-form button {
+            padding: 12px 22px;
+            background: #172554;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .search-form button:hover {
+            background: #2563eb;
+        }
+
+        /* Product Cards */
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .product .emoji {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .product img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .product h3 {
+            margin-bottom: 10px;
+        }
+
+        .product .category {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .product .price {
+            color: #2563eb;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product .description,
+        .product .stock {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .product button {
+            background: #172554;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .product button:hover {
+            opacity: 0.9;
+        }
+
+        .view-product-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 0;
+        }
+
+        .view-product-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Product Ratings */
+        .rating {
+            margin: 10px 0 15px;
+            color: #d97706;
+            font-size: 14px;
+        }
+
+        .stars {
+            font-size: 17px;
+        }
+
+        .review-count {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .no-rating {
+            color: #888;
+        }
+
+        /* Wishlist */
+        .wishlist-button {
+            background: #dc2626 !important;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .wishlist-button:hover {
+            background: #b91c1c !important;
+        }
+
+        /* Messages */
+        .message {
+            padding: 12px;
+            margin: 10px auto 20px;
+            border-radius: 5px;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .out-of-stock {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 25px;
+            color: #555;
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-form input,
+            .search-form select {
+                width: 100%;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ShopEase</h1>
+
+    <nav>
+        {% if user.is_authenticated %}
+            <span class="user-badge">
+                Hi, {{ user.username }} 🫡
+            </span>
+        {% endif %}
+
+        <a href="{% url 'home' %}">Home</a>
+        <a href="#products">Products</a>
+
+        <a href="{% url 'view_cart' %}">
+            Cart ({{ cart_count|default:0 }})
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'order_history' %}">My Orders</a>
+            <a href="{% url 'view_wishlist' %}">🫶🏻 Wishlist</a>
+
+            <form action="{% url 'logout' %}" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to ShopEase!</h2>
+    <p>Discover amazing products at great prices.</p>
+
+    <button onclick="document.getElementById('products').scrollIntoView()">
+        Shop Now
+    </button>
+</section>
+
+<section class="products" id="products">
+
+    <h2>Featured Products</h2>
+
+    <!-- Search, Category Filter and Sorting -->
+    <form method="GET" action="{% url 'home' %}" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search products..."
+            value="{{ search_query }}"
+        >
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+                <option
+                    value="{{ category }}"
+                    {% if selected_category == category %}selected{% endif %}
+                >
+                    {{ category }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="sort">
+            <option value="">Default Sorting</option>
+
+            <option value="price_low"
+                {% if sort_by == 'price_low' %}selected{% endif %}>
+                Price: Low to High
+            </option>
+
+            <option value="price_high"
+                {% if sort_by == 'price_high' %}selected{% endif %}>
+                Price: High to Low
+            </option>
+
+            <option value="newest"
+                {% if sort_by == 'newest' %}selected{% endif %}>
+                Newest First
+            </option>
+        </select>
+
+        <button type="submit">Search / Sort</button>
+
+    </form>
+
+    <!-- Success and Error Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Product List -->
+    <div class="product-list">
+
+        {% for product in products %}
+
+            <div class="product">
+
+                <!-- Product Image -->
+                {% if product.image %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="emoji">🛍️</div>
+                {% endif %}
+
+                <!-- Product Name -->
+                <h3>{{ product.name }}</h3>
+
+                <!-- Product Rating -->
+                {% if product.review_count > 0 %}
+                    <div class="rating">
+                        <span class="stars">⭐</span>
+                        <strong>
+                            {{ product.average_rating|floatformat:1 }}/5
+                        </strong>
+                        <span class="review-count">
+                            ({{ product.review_count }} reviews)
+                        </span>
+                    </div>
+                {% else %}
+                    <div class="rating no-rating">
+                        No reviews yet
+                    </div>
+                {% endif %}
+
+                <!-- View Product -->
+                <a href="{% url 'product_detail' product.id %}"
+                   class="view-product-btn">
+                    View Product
+                </a>
+
+                <!-- Category -->
+                <p class="category">
+                    Category: {{ product.category }}
+                </p>
+
+                <!-- Price -->
+                <p class="price">
+                    ₹{{ product.price }}
+                </p>
+
+                <!-- Description -->
+                <p class="description">
+                    {{ product.description }}
+                </p>
+
+                <!-- Stock -->
+                <p class="stock">
+                    Available Stock: {{ product.stock }}
+                </p>
+
+                <!-- Add to Cart and Buy Now -->
+                {% if product.stock > 0 %}
+
+                    <form action="{% url 'add_to_cart' product.id %}"
+                          method="POST">
+
+                        {% csrf_token %}
+
+                        <label for="quantity-{{ product.id }}">
+                            Quantity:
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantity-{{ product.id }}"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            max="{{ product.stock }}"
+                            required
+                            style="width:65px; padding:8px; margin:8px;"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="next"
+                            value="{{ request.get_full_path }}"
+                        >
+
+                        <button type="submit">
+                            Add to Cart
+                        </button>
+
+                        <button
+                            type="submit"
+                            formaction="{% url 'buy_now' product.id %}"
+                            style="background:#16a34a; margin-top:8px;"
+                        >
+                            Buy Now
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p class="out-of-stock">
+                        Out of Stock
+                    </p>
+
+                {% endif %}
+
+                <!-- Wishlist -->
+                {% if user.is_authenticated %}
+
+                    <form action="{% url 'add_to_wishlist' product.id %}"
+                          method="POST"
+                          style="margin-top:12px;">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="wishlist-button">
+                            ♡ Add to Wishlist
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p style="margin-top:12px; font-size:13px;">
+                        <a href="{% url 'login' %}">
+                            Login to add to Wishlist
+                        </a>
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="no-results">
+                <h3>No products found!</h3>
+                <p>Try searching with another product name or category.</p>
+            </div>
+
+        {% endfor %}
+
+    </div> <!-- End of product-list -->
+
+
+    <!-- Pagination -->
+    <div style="text-align: center; margin: 30px 0;">
+
+        {% if products.has_previous %}
+            <a href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&page={{ products.previous_page_number }}"
+               style="padding: 10px 18px; background: #172554; color: white; text-decoration: none; border-radius: 6px;">
+                ← Previous
+            </a>
+        {% endif %}
+
+        <span style="margin: 0 15px; font-weight: bold;">
+            Page {{ products.number }} of {{ products.paginator.num_pages }}
+        </span>
+
+        {% if products.has_next %}
+            <a href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&page={{ products.next_page_number }}"
+               style="padding: 10px 18px; background: #172554; color: white; text-decoration: none; border-radius: 6px;">
+                Next →
+            </a>
+        {% endif %}
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} | ShopEase</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+            padding: 25px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .back-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .product-card, .reviews {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .product-image {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            display: block;
+            margin: 15px auto;
+        }
+
+        .price {
+            color: #2563eb;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .category {
+            color: #555;
+        }
+
+        .review {
+            border-top: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .message {
+            padding: 12px;
+            background: #dcfce7;
+            margin-top: 15px;
+            border-radius: 5px;
+            color: #166534;
+        }
+    </style>
+</head>
+
+<body>
+
+<header style="background: #172554; padding: 15px 30px; color: white;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+
+        <h2 style="margin: 0;">ShopEase</h2>
+
+        <nav style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+
+            {% if user.is_authenticated %}
+                <span class="user-badge"
+                      style="background: #dbeafe; color: #172554; padding: 9px 15px; border-radius: 20px; font-weight: bold;">
+                    Hi, {{ user.username }}
+                </span>
+            {% endif %}
+
+            <a href="{% url 'home' %}" style="color: white;">Home</a>
+
+            <a href="{% url 'view_cart' %}" style="color: white;">
+                Cart ({{ cart_count|default:0 }})
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'order_history' %}" style="color: white;">My Orders</a>
+
+                <a href="{% url 'view_wishlist' %}" style="color: white;">Wishlist</a>
+
+                <form method="POST" action="{% url 'logout' %}" style="margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" style="color: white;">Login</a>
+                <a href="{% url 'register' %}" style="color: white;">Register</a>
+
+            {% endif %}
+
+        </nav>
+    </div>
+</header>
+
+<a href="{% url 'home' %}" style="
+    display: inline-block;
+    background: #172554;
+    color: white;
+    padding: 10px 18px;
+    margin: 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+">
+    ← Home
+</a>
+
+<div class="container">
+
+    <a href="{% url 'home' %}" class="back-link">
+        ← Back to Products
+    </a>
+
+    <!-- Product Information -->
+
+    <div class="product-card">
+
+        <h1>{{ product.name }}</h1>
+
+        {% if product.image %}
+            <img src="{{ product.image }}"
+                 alt="{{ product.name }}"
+                 class="product-image">
+        {% else %}
+            <p style="text-align:center;font-size:70px;">🛍️</p>
+        {% endif %}
+
+        <p class="category">
+            Category: {{ product.category }}
+        </p>
+
+        <p class="price">
+            ₹{{ product.price }}
+        </p>
+
+        <p>{{ product.description }}</p>
+
+        <p>Available Stock: {{ product.stock }}</p>
+
+        {% if product.stock > 0 %}
+
+            <form action="{% url 'add_to_cart' product.id %}" method="POST">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="next"
+                       value="{{ request.get_full_path }}">
+
+                <label for="quantity">
+                    <strong>Quantity:</strong>
+                </label>
+
+                <div style="margin: 12px 0;">
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        max="{{ product.stock }}"
+                        required
+                        style="width:80px; padding:10px; border:1px solid #ccc; border-radius:5px;"
+                    >
+
+                </div>
+
+                <p style="color:#555; font-size:14px; margin-bottom:12px;">
+                    Available Stock: {{ product.stock }}
+                </p>
+
+                <button type="submit">
+                    Add to Cart
+                </button>
+
+                <button
+                    type="submit"
+                    formaction="{% url 'buy_now' product.id %}"
+                    style="background:#16a34a; margin-top:8px;"
+                >
+                    Buy Now
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p style="color:red;">Out of Stock</p>
+
+        {% endif %}
+
+        <br>
+
+        {% if user.is_authenticated %}
+
+            <form action="{% url 'add_to_wishlist' product.id %}" method="POST">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="next"
+                       value="{{ request.get_full_path }}">
+
+                <button type="submit" style="background:#dc2626;">
+                    ❤️ Add to Wishlist
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Customer Reviews -->
+
+    <div class="reviews">
+
+        <h2>⭐ Customer Reviews</h2>
+
+        {% for review in product.reviews.all %}
+
+            <div class="review">
+
+                <h4>{{ review.user.username }}</h4>
+
+                <p>
+                    ⭐ {{ review.rating }}/5
+                </p>
+
+                <p>{{ review.comment }}</p>
+
+                {% if user == review.user %}
+
+                    <a href="{% url 'edit_review' review.id %}">
+                        Edit Review
+                    </a>
+
+                    <form action="{% url 'delete_review' review.id %}"
+                          method="POST">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="delete-btn">
+                            Delete Review
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>No reviews yet. Be the first to review!</p>
+
+        {% endfor %}
+
+        <hr>
+
+        <!-- Verified Purchase Review Form -->
+
+        {% if user.is_authenticated %}
+
+            {% if has_purchased %}
+
+                <h3>
+                    {% if user_review %}
+                        Update Your Review
+                    {% else %}
+                        Write a Review
+                    {% endif %}
+                </h3>
+
+                <form action="{% url 'add_review' product.id %}"
+                      method="POST">
+
+                    {% csrf_token %}
+
+                    <label>Your Rating:</label>
+
+                    <select name="rating" required>
+
+                        <option value="">Select Rating</option>
+
+                        {% for number in "12345" %}
+
+                            <option value="{{ number }}"
+                                {% if user_review and user_review.rating == forloop.counter %}
+                                    selected
+                                {% endif %}>
+
+                                {{ number }} Star
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <label>Your Review:</label>
+
+                    <textarea
+                        name="comment"
+                        placeholder="Write your review..."
+                        required>{% if user_review %}{{ user_review.comment }}{% endif %}</textarea>
+
+                    <button type="submit">
+
+                        {% if user_review %}
+                            Update Review
+                        {% else %}
+                            Submit Review
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p style="color:#666; margin-top:15px;">
+                    You can write a review after purchasing this product.
+                </p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p>
+                Please <a href="{% url 'login' %}">login</a>
+                to write a review.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

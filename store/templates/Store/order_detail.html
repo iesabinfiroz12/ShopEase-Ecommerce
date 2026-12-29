@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details | ShopEase</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 25px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .order-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .order-header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .order-date {
+            color: #777;
+            margin-top: 12px;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section h3 {
+            color: #333;
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .customer-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .info-box p {
+            margin: 6px 0;
+        }
+
+        .info-label {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .info-value {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #444;
+            padding: 14px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 16px 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-name {
+            font-weight: bold;
+        }
+
+        .price {
+            color: #555;
+        }
+
+        .subtotal {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .total-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .total-box {
+            background: #eff6ff;
+            padding: 20px 25px;
+            border-radius: 8px;
+            min-width: 240px;
+            text-align: right;
+        }
+
+        .total-box p {
+            margin: 0;
+            color: #555;
+        }
+
+        .total-box h2 {
+            color: #2563eb;
+            margin: 10px 0 0;
+            font-size: 25px;
+        }
+
+        .empty {
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .tracking-timeline {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.tracking-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    position: relative;
+    padding-bottom: 25px;
+    color: #999;
+}
+
+.tracking-step:last-child {
+    padding-bottom: 0;
+}
+
+.circle {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    border-radius: 50%;
+    background: #d1d5db;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.tracking-step.completed {
+    color: #15803d;
+}
+
+.tracking-step.completed .circle {
+    background: #16a34a;
+}
+
+.step-info h3 {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.step-info p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #777;
+}
+        
+
+
+        
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .order-card {
+                padding: 18px;
+            }
+
+            .customer-info {
+                grid-template-columns: 1fr;
+            }
+
+            .order-header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header style="background:#172554; padding:18px 25px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; color:white;">
+
+    <h2>ShopEase</h2>
+
+    <nav style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+
+        <span style="background:#dbeafe; color:#172554; padding:9px 15px; border-radius:20px; font-weight:bold;">
+            Hi, {{ user.username }} 👋
+        </span>
+
+        <a href="{% url 'home' %}" style="color:white; text-decoration:none;">Home</a>
+
+        <a href="{% url 'view_cart' %}" style="color:white; text-decoration:none;">
+            Cart ({{ cart_count|default:0 }})
+        </a>
+
+        <a href="{% url 'order_history' %}" style="color:white; text-decoration:none;">My Orders</a>
+
+        <a href="{% url 'view_wishlist' %}" style="color:white; text-decoration:none;">❤️ Wishlist</a>
+
+        <form action="{% url 'logout' %}" method="POST" style="margin:0;">
+            {% csrf_token %}
+            <button type="submit" style="background:#dc2626; color:white; border:none; padding:9px 15px; border-radius:5px; cursor:pointer;">
+                Logout
+            </button>
+        </form>
+
+    </nav>
+</header>
+
+    <a href="{% url 'home' %}" style="
+    display: inline-block;
+    background: #172554;
+    color: white;
+    padding: 10px 18px;
+    margin: 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+">
+    ← Home
+</a>
+
+<div class="container">
+
+    <a href="{% url 'order_history' %}" class="back-link">
+        ← Back to My Orders
+    </a>
+
+    <div class="order-card">
+
+        <!-- Order Header -->
+
+        <div class="order-header">
+
+            <h1>Order #{{ order.id }}</h1>
+
+            <span class="status">
+                {{ order.status }}
+            </span>
+
+        </div>
+
+        <p class="order-date">
+            Order Date: {{ order.created_at }}
+        </p>
+
+
+        <!-- Order Tracking Timeline -->
+
+<div class="section">
+
+    <h3>Order Tracking</h3>
+
+    {% if order.status == 'Cancelled' %}
+
+        <p style="color: red; font-weight: bold;">
+            ❌ This order has been cancelled.
+        </p>
+
+    {% else %}
+
+        <div class="tracking-timeline">
+
+            <div class="tracking-step {% if current_step >= 1 %}completed{% endif %}">
+                <div class="circle">1</div>
+                <div class="step-info">
+                    <h3>Order Placed</h3>
+                    <p>Your order has been received.</p>
+                </div>
+            </div>
+
+            <div class="tracking-step {% if current_step >= 2 %}completed{% endif %}">
+                <div class="circle">2</div>
+                <div class="step-info">
+                    <h3>Processing</h3>
+                    <p>Your order is being prepared.</p>
+                </div>
+            </div>
+
+            <div class="tracking-step {% if current_step >= 3 %}completed{% endif %}">
+                <div class="circle">3</div>
+                <div class="step-info">
+                    <h3>Shipped</h3>
+                    <p>Your order is on its way.</p>
+                </div>
+            </div>
+
+            <div class="tracking-step {% if current_step >= 4 %}completed{% endif %}">
+                <div class="circle">4</div>
+                <div class="step-info">
+                    <h3>Delivered</h3>
+                    <p>Your order has been delivered.</p>
+                </div>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+        <!-- Customer Information -->
+
+        <div class="section">
+
+            <h3>Customer Information</h3>
+
+            <div class="customer-info">
+
+                <div class="info-box">
+                    <p class="info-label">Customer Name</p>
+                    <p class="info-value">
+                        {{ order.customer_name }}
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <p class="info-label">Email Address</p>
+                    <p class="info-value">
+                        {{ order.email }}
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <p class="info-label">Phone Number</p>
+                    <p class="info-value">
+                        {{ order.phone }}
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <p class="info-label">Delivery Address</p>
+                    <p class="info-value">
+                        {{ order.address }}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Ordered Products -->
+
+        <div class="section">
+
+            <h3>Ordered Products</h3>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Unit Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in order_items %}
+
+                            <tr>
+
+                                <td class="product-name">
+                                    {% if item.product %}
+                                        {{ item.product.name }}
+                                    {% else %}
+                                        Product no longer available
+                                    {% endif %}
+                                </td>
+
+                                <td class="price">
+                                    ₹{{ item.price|floatformat:2 }}
+                                </td>
+
+                                <td>
+                                    {{ item.quantity }}
+                                </td>
+
+                                <td class="subtotal">
+                                    ₹{{ item.subtotal|floatformat:2 }}
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="4">
+                                    <div class="empty">
+                                        No products found for this order.
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Amount -->
+
+        <div class="total-section">
+
+            <div class="total-box">
+
+                <p>Total Order Amount</p>
+
+                <h2>
+                    ₹{{ order.total_amount|floatformat:2 }}
+                </h2>
+
+            </div>
+
+        </div>
+    <!-- Cancel Order Button -->
+
+{% if order.status == 'Pending' %}
+
+    <div style="margin-top: 25px; text-align: right;">
+
+        <form method="POST" action="{% url 'cancel_order' order.id %}">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    onclick="return confirm('Are you sure you want to cancel this order?');"
+                    style="
+                        background: #dc2626;
+                        color: white;
+                        padding: 12px 22px;
+                        border: none;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        font-weight: bold;
+                    ">
+                Cancel Order
+            </button>
+
+        </form>
+
+    </div>
+
+{% endif %}    
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

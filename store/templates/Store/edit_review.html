@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Review | ShopEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #172554;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            background: #172554;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #263d7a;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #172554;
+            color: white;
+            padding: 10px 18px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 5px;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .cancel-btn {
+            display: inline-block;
+            margin-left: 10px;
+            color: #172554;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="{% url 'home' %}" class="home-btn">← Home</a>
+
+        <h2>✏️ Edit Your Review</h2>
+
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="rating">Your Rating</label>
+
+            <select name="rating" id="rating" required>
+                <option value="1" {% if review.rating == 1 %}selected{% endif %}>⭐ 1 - Poor</option>
+                <option value="2" {% if review.rating == 2 %}selected{% endif %}>⭐⭐ 2 - Fair</option>
+                <option value="3" {% if review.rating == 3 %}selected{% endif %}>⭐⭐⭐ 3 - Good</option>
+                <option value="4" {% if review.rating == 4 %}selected{% endif %}>⭐⭐⭐⭐ 4 - Very Good</option>
+                <option value="5" {% if review.rating == 5 %}selected{% endif %}>⭐⭐⭐⭐⭐ 5 - Excellent</option>
+            </select>
+
+            <label for="comment">Your Comment</label>
+
+            <textarea
+                name="comment"
+                id="comment"
+                placeholder="Write your review..."
+                required
+            >{{ review.comment }}</textarea>
+
+            <button type="submit">Update Review</button>
+
+            <a href="{% url 'product_detail' review.product.id %}" class="cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
